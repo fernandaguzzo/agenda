@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Text, View, Button, FlatList, TextInput, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
+import { Text, View, FlatList, TextInput, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import axios from 'axios';
 
 const apiUrl = 'http://localhost:3000/compromissos';
@@ -14,9 +14,7 @@ export default function App() {
 
   useEffect(() => {
     axios.get(apiUrl)
-      .then(response => {
-        setCompromissos(response.data);
-      })
+      .then(response => setCompromissos(response.data))
       .catch(error => console.error(error));
   }, []);
 
@@ -55,7 +53,7 @@ export default function App() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.header}>📅 Agenda de Compromissos</Text>
+      <Text style={styles.header}>Agenda de Compromissos</Text>
 
       <ScrollView style={styles.form}>
         <TextInput
@@ -72,19 +70,19 @@ export default function App() {
         />
         <TextInput
           style={styles.input}
-          placeholder="Data (DD/MM/AAAA)"
+          placeholder="Data"
           value={data}
           onChangeText={setData}
         />
         <TextInput
           style={styles.input}
-          placeholder="Hora (HH:MM)"
+          placeholder="Hora"
           value={hora}
           onChangeText={setHora}
         />
 
         <TouchableOpacity style={styles.btnCadastrar} onPress={cadastrarCompromisso}>
-          <Text style={styles.btnText}>➕ Cadastrar Compromisso</Text>
+          <Text style={styles.btnText}>Cadastrar Compromisso</Text>
         </TouchableOpacity>
       </ScrollView>
 
@@ -95,19 +93,19 @@ export default function App() {
           <View style={styles.card}>
             <Text style={styles.titulo}>{item.titulo}</Text>
             <Text style={styles.text}>{item.anotacoes}</Text>
-            <Text style={styles.text}>{item.data} - {item.hora}</Text>
+            <Text style={styles.text}>{item.data} • {item.hora}</Text>
             <Text style={[styles.status, item.status === 'concluído' && styles.concluido]}>
-              Status: {item.status}
+              {item.status === 'concluído' ? 'Concluído' : 'Pendente'}
             </Text>
 
             <View style={styles.actions}>
               <TouchableOpacity style={styles.btnRemover} onPress={() => removerCompromisso(item.id)}>
-                <Text style={styles.btnText}>🗑 Remover</Text>
+                <Text style={styles.btnText}>Remover</Text>
               </TouchableOpacity>
 
               {item.status !== 'concluído' && (
                 <TouchableOpacity style={styles.btnConcluir} onPress={() => alterarStatus(item.id, 'concluído')}>
-                  <Text style={styles.btnText}>✅ Concluir</Text>
+                  <Text style={styles.btnText}>Concluir</Text>
                 </TouchableOpacity>
               )}
             </View>
@@ -120,61 +118,58 @@ export default function App() {
 
 const styles = StyleSheet.create({
   container: {
+    marginTop: 50,
     flex: 1,
-    backgroundColor: '#F7F8FA',
     padding: 20,
   },
   header: {
-    fontSize: 26,
-    fontWeight: 'bold',
+    fontSize: 20,
     textAlign: 'center',
     marginVertical: 15,
-    color: '#2C3E50',
   },
   form: {
     marginBottom: 15,
   },
   input: {
-    backgroundColor: '#fff',
-    padding: 12,
-    borderRadius: 10,
-    marginBottom: 10,
-    borderColor: '#ddd',
+    padding: 14,
+    borderRadius: 2,
+    marginBottom: 8,
     borderWidth: 1,
+    fontSize: 15,
   },
   btnCadastrar: {
-    backgroundColor: '#3498DB',
+    backgroundColor: 'purple',
     padding: 15,
-    borderRadius: 10,
+    borderRadius: 12,
     alignItems: 'center',
     marginBottom: 20,
   },
   btnText: {
     color: '#fff',
-    fontWeight: 'bold',
+
   },
   card: {
     backgroundColor: '#fff',
-    padding: 15,
-    borderRadius: 12,
+    padding: 18,
+    borderRadius: 14,
     marginVertical: 8,
     shadowColor: '#000',
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
+    shadowOpacity: 0.08,
+    shadowRadius: 5,
     elevation: 3,
   },
   titulo: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#34495E',
+    color: '#2C3E50',
     marginBottom: 5,
   },
   text: {
     fontSize: 14,
-    color: '#555',
+    marginBottom: 3,
   },
   status: {
-    marginTop: 5,
+    marginTop: 6,
     fontWeight: 'bold',
     color: '#E67E22',
   },
@@ -184,22 +179,22 @@ const styles = StyleSheet.create({
   actions: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 12,
+    marginTop: 14,
   },
   btnRemover: {
     backgroundColor: '#E74C3C',
-    padding: 10,
-    borderRadius: 8,
+    padding: 12,
+    borderRadius: 10,
     flex: 1,
-    marginRight: 5,
+    marginRight: 6,
     alignItems: 'center',
   },
   btnConcluir: {
     backgroundColor: '#2ECC71',
-    padding: 10,
-    borderRadius: 8,
+    padding: 12,
+    borderRadius: 10,
     flex: 1,
-    marginLeft: 5,
+    marginLeft: 6,
     alignItems: 'center',
   },
 });
